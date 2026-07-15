@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>LXDS — Build the Future</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="LXDS — Build the Future" />
+    <meta property="og:description" content="LXDS ecosystem: AI APIs, hosting, image generation, media bots, and terminal-native tools — built by a team from Iraq." />
+    <meta name="description" content="LXDS ecosystem: AI APIs, hosting, image generation, media bots, and terminal-native tools — built by a team from Iraq." />
+
+    <!-- Preconnects -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Preload fonts -->
+    <link rel="preload" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,800&f[]=clash-display@400,500,600,700&display=swap" as="style" />
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=JetBrains+Mono:wght@400;500&display=swap" as="style" />
+
+    <!-- Fonts -->
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,800&f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23070707' stroke='%23C9773F' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='14' fill='%23C9773F'%3EL%3C/text%3E%3C/svg%3E" />
+
+    <style>
+        /* ===== Axiq Void Design System ===== */
+        :root {
+            --bg: #070707;
+            --bg-elevated: #0B0B0B;
+            --surface: #101010;
+            --surface-2: #161616;
+            --border: #1F1F1F;
+            --border-strong: #2A2A2A;
+            --text: #F5F2EE;
+            --text-secondary: #A8A39B;
+            --text-muted: #6B6760;
+            --accent: #C9773F;
+            --accent-bright: #E08850;
+            --accent-soft: rgba(201, 119, 63, 0.12);
+            --accent-glow: rgba(201, 119, 63, 0.35);
+            --success: #6DCB8E;
+            --radius: 20px;
+            --radius-sm: 10px;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+            --card-width: min(800px, 85vw);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: "Satoshi", "Almarai", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            overflow-x: hidden;
+            font-feature-settings: "ss01", "ss02";
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        .display {
+            font-family: "Clash Display", "Almarai", sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .mono {
+            font-family: "JetBrains Mono", monospace;
+        }
+
+        /* Ambient grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.04;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ===== Scroll progress ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+            transform-origin: left;
+            transform: scaleX(0);
+            z-index: 1000;
+            transition: transform 0.1s linear;
+        }
+        [dir="rtl"] .scroll-progress {
+            transform-origin: right;
+        }
+
+        /* ===== Ambient glow ===== */
+        .ambient-glow {
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1000px;
+            height: 600px;
+            background: radial-gradient(ellipse at center, var(--accent-soft) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+            transition: opacity 0.8s ease;
+        }
+
+        /* ===== Nav ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 18px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.4s var(--ease), border-color 0.4s var(--ease), padding 0.4s var(--ease);
+            background: transparent;
+            border-bottom: 1px solid transparent;
+        }
+        nav.scrolled {
+            background: rgba(7, 7, 7, 0.78);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom-color: var(--border);
+            padding: 14px 40px;
+        }
+        .nav-logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.03em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-logo .logo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border);
+            padding: 4px;
+            border-radius: 100px;
+        }
+        .nav-links a {
+            padding: 8px 16px;
+            border-radius: 100px;
+            transition: color 0.25s, background 0.25s;
+            position: relative;
+            white-space: nowrap;
+        }
+        .nav-links a:hover {
+            color: var(--text);
+            background: var(--surface-2);
+        }
+        .nav-cta {
+            padding: 10px 20px;
+            border-radius: 100px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s var(--ease);
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .nav-cta:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+            transform: translateY(-1px);
+        }
+        .nav-cta-primary {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+        }
+        .nav-cta-primary:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+        }
+        .lang-switch {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            min-width: 48px;
+        }
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 12px;
+            font-family: inherit;
+        }
+        .nav-hamburger span {
+            width: 20px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: 0.3s var(--ease);
+            display: block;
+        }
+        .nav-hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .nav-hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 40px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            letter-spacing: .02em;
+        }
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+            animation: pulse-live 2.4s ease-in-out infinite;
+        }
+        @keyframes pulse-live {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(109, 203, 142, 0.5), 0 0 8px var(--success);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(109, 203, 142, 0), 0 0 8px var(--success);
+            }
+        }
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-family: "Clash Display", "Almarai", sans-serif;
+            font-size: clamp(44px, 9vw, 96px);
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            line-height: 0.98;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 .accent {
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+        }
+        .hero h1 .accent::after {
+            content: '';
+            position: absolute;
+            bottom: 0.08em;
+            left: 0;
+            right: 0;
+            height: 0.08em;
+            background: var(--accent);
+            opacity: 0.2;
+            border-radius: 2px;
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: underline-grow 1.5s 0.8s var(--ease) forwards;
+        }
+        [dir="rtl"] .hero h1 .accent::after {
+            transform-origin: right;
+        }
+        @keyframes underline-grow {
+            to {
+                transform: scaleX(1);
+            }
+        }
+        .hero p {
+            font-size: clamp(16px, 2.2vw, 20px);
+            color: var(--text-secondary);
+            max-width: 800px;
+            line-height: 1.5;
+            font-weight: 400;
+            letter-spacing: -.01em;
+        }
+
+        /* ===== 3D Carousel ===== */
+        .carousel-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 60px auto 0;
+            perspective: 1800px;
+            perspective-origin: center 45%;
+            min-height: 680px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .carousel-tabs {
+            display: flex;
+            gap: 4px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+            z-index: 10;
+            padding: 4px;
+            background: rgba(16, 16, 16, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .carousel-tab-btn {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: all 0.3s var(--ease);
+            padding: 8px 14px;
+            border-radius: 100px;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .carousel-tab-btn:hover {
+            color: var(--text-secondary);
+        }
+        .carousel-tab-btn.active {
+            color: var(--text);
+            background: var(--surface-2);
+        }
+        .carousel-stage {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            transform-style: preserve-3d;
+            margin-bottom: 40px;
+        }
+        .carousel-card {
+            position: absolute;
+            width: var(--card-width);
+            height: 480px;
+            border-radius: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: transform 0.55s var(--ease), opacity 0.55s var(--ease), border-color 0.55s var(--ease), box-shadow 0.55s var(--ease), filter 0.55s var(--ease);
+            backface-visibility: hidden;
+            will-change: transform, opacity, filter;
+            cursor: pointer;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) translateZ(0);
+        }
+        .carousel-card .card-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            z-index: 0;
+            opacity: 0.55;
+            transition: opacity 0.55s var(--ease), transform 0.6s var(--ease);
+            pointer-events: none;
+        }
+        .carousel-card[data-pos="0"] .card-img {
+            opacity: 0.85;
+            transform: scale(1.04);
+        }
+        .carousel-card .card-visual {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Clash Display", sans-serif;
+            font-size: 72px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: rgba(245, 242, 238, 0.06);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, font-size 0.6s var(--ease);
+            z-index: 1;
+        }
+        .carousel-card .card-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(7, 7, 7, 0.4) 100%);
+            pointer-events: none;
+        }
+        .carousel-card .overlay-label {
+            position: absolute;
+            bottom: 20px;
+            inset-inline-start: 24px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(245, 242, 238, 0.5);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            z-index: 2;
+            padding: 4px 10px;
+            background: rgba(7, 7, 7, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Carousel card positions */
+        .carousel-card[data-pos="0"] {
+            transform: translate(-50%, -50%) translateZ(140px) scale(1.04);
+            opacity: 1;
+            z-index: 5;
+            border-color: var(--accent);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 60px var(--accent-soft);
+            cursor: default;
+            animation: centerGlow 3.6s ease-in-out infinite;
+        }
+        .carousel-card[data-pos="0"] .card-visual {
+            font-size: 100px;
+        }
+        .carousel-card[data-pos="-1"] {
+            transform: translate(calc(-50% - 52%), -50%) rotateY(-32deg) translateZ(-140px) scale(0.84);
+            opacity: 0.5;
+            z-index: 4;
+            filter: blur(0.3px);
+        }
+        .carousel-card[data-pos="1"] {
+            transform: translate(calc(-50% + 52%), -50%) rotateY(32deg) translateZ(-140px) scale(0.84);
+            opacity: 0.5;
+            z-index: 4;
+            filter: blur(0.3px);
+        }
+        .carousel-card[data-pos="-2"] {
+            transform: translate(calc(-50% - 86%), -50%) rotateY(-38deg) translateZ(-280px) scale(0.7);
+            opacity: 0.22;
+            z-index: 3;
+            filter: blur(1.4px);
+        }
+        .carousel-card[data-pos="2"] {
+            transform: translate(calc(-50% + 86%), -50%) rotateY(38deg) translateZ(-280px) scale(0.7);
+            opacity: 0.22;
+            z-index: 3;
+            filter: blur(1.4px);
+        }
+        .carousel-card[data-pos="-3"],
+        .carousel-card[data-pos="3"],
+        .carousel-card[data-pos="-4"],
+        .carousel-card[data-pos="4"] {
+            transform: translate(-50%, -50%) translateZ(-400px) scale(0.55);
+            opacity: 0;
+            z-index: 1;
+            pointer-events: none;
+            filter: blur(3px);
+        }
+
+        /* Soft pulsing glow for the centered (active) card */
+        @keyframes centerGlow {
+            0%, 100% {
+                box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 55px var(--accent-soft);
+            }
+            50% {
+                box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 95px var(--accent-glow);
+            }
+        }
+
+        /* Overlay Controls */
+        .carousel-overlay-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(16, 16, 16, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-strong);
+            color: var(--text);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s var(--ease);
+            font-family: inherit;
+            pointer-events: auto;
+        }
+        .carousel-overlay-btn.prev {
+            left: 10px;
+        }
+        .carousel-overlay-btn.next {
+            right: 10px;
+        }
+        .carousel-overlay-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+            transform: translateY(-50%) scale(1.08);
+        }
+        .carousel-overlay-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        /* Project Details Area */
+        .carousel-details {
+            width: 100%;
+            max-width: 800px;
+            text-align: start;
+            margin-top: 10px;
+            padding: 0 10px;
+            transition: opacity .3s ease, transform .3s ease;
+            will-change: opacity, transform;
+        }
+        .carousel-details .details-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .carousel-details h2 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -.03em;
+        }
+        .carousel-details .details-link {
+            font-size: 20px;
+            color: var(--text-secondary);
+            transition: color .2s, transform .2s;
+            display: flex;
+            align-items: center;
+        }
+        .carousel-details .details-link:hover {
+            color: var(--accent);
+            transform: translate(2px, -2px);
+        }
+        .carousel-details p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            letter-spacing: -.01em;
+        }
+        .carousel-details .details-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+        }
+        .carousel-details .details-tech span {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 100px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+        .details-visit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 10px 28px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: .02em;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: border-color .3s, background .3s, color .3s;
+            text-decoration: none;
+            font-family: inherit;
+        }
+        .details-visit-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(180, 107, 61, 0.06);
+        }
+        .details-visit-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform .2s;
+        }
+        .details-visit-btn:hover svg {
+            transform: translate(2px, -2px);
+        }
+
+        /* ===== Sections common ===== */
+        section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .section-label::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
+            display: inline-block;
+        }
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            letter-spacing: -.03em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+        .section-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 800px;
+            line-height: 1.5;
+            letter-spacing: -.01em;
+            margin-bottom: 48px;
+        }
+
+        /* ===== Projects Grid ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .project-card {
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: border-color .3s, transform .3s, box-shadow .3s;
+        }
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 40px rgba(0, 0, 0, .4);
+        }
+        .project-card .p-visual {
+            height: 160px;
+            display: flex;
+            align-items: flex-end;
+            padding: 16px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: rgba(242, 242, 242, .2);
+        }
+        .project-card .p-body {
+            padding: 20px;
+        }
+        .project-card .p-body .p-status {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 100px;
+            background: rgba(109, 203, 142, .12);
+            color: var(--success);
+            margin-bottom: 8px;
+            letter-spacing: .03em;
+        }
+        .project-card .p-body h3 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            margin-bottom: 4px;
+        }
+        .project-card .p-body .p-domain {
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .project-card .p-body p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            letter-spacing: -.01em;
+        }
+        .project-card .p-body .p-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 12px;
+        }
+        .project-card .p-body .p-tech span {
+            font-size: 10px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 100px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+        .project-card .p-body .p-meta {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* ===== Capabilities ===== */
+        .caps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .cap-card {
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 32px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: border-color .3s, box-shadow .3s;
+        }
+        .cap-card:hover {
+            border-color: var(--accent);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 30px rgba(0, 0, 0, .3);
+        }
+        .cap-card .cap-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-soft);
+            border: 1px solid rgba(180, 107, 61, .2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+        .cap-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            margin-bottom: 8px;
+        }
+        .cap-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            letter-spacing: -.01em;
+        }
+
+        /* ===== Stats bar ===== */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 60px 40px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+            max-width: 100%;
+            margin-top: 80px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+            position: relative;
+        }
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            inset-inline-end: -30px;
+            top: 20%;
+            height: 60%;
+            width: 1px;
+            background: var(--border);
+        }
+        .stat-item .stat-num {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -.03em;
+            color: var(--accent);
+        }
+        .stat-item .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ===== Team ===== */
+        .team-single-container {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        .team-card {
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: border-color .3s, box-shadow .3s;
+        }
+        .team-card:hover {
+            border-color: var(--accent);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 30px rgba(0, 0, 0, .3);
+        }
+        .team-card .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #2D1810);
+            border: 2px solid rgba(180, 107, 61, 0.3);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: border-color .3s, color .3s, background-color .3s, box-shadow .3s;
+            overflow: hidden;
+        }
+        .team-card:hover .avatar {
+            border-color: var(--accent);
+            box-shadow: 0 0 25px rgba(180, 107, 61, 0.4);
+        }
+        .team-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -.02em;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+        .team-card .role {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 28px;
+        }
+        .team-card .bio-section {
+            text-align: start;
+            margin-bottom: 20px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            transition: border-color .3s;
+        }
+        .team-card .bio-section:last-child {
+            margin-bottom: 0;
+        }
+        .team-card:hover .bio-section {
+            border-color: rgba(180, 107, 61, 0.25);
+        }
+        .team-card .bio-section h4 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .team-card .bio-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .team-card .bio-list li {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .team-card .bio-list li strong {
+            color: var(--text);
+        }
+        .team-card .bio-list li::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-top: 7px;
+            flex-shrink: 0;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+            padding: 60px 40px 32px;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .footer-brand .nav-logo {
+            margin-bottom: 8px;
+        }
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 300px;
+            line-height: 1.5;
+        }
+        .footer-brand .footer-social {
+            margin-top: 16px;
+        }
+        .footer-links {
+            display: flex;
+            gap: 40px;
+        }
+        .footer-links .col h4 {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .footer-links .col a {
+            display: block;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            transition: color .2s;
+        }
+        .footer-links .col a:hover {
+            color: var(--text);
+        }
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color .25s, background .25s;
+        }
+        .footer-social a:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .footer-social a svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-secondary);
+            fill: none;
+            transition: stroke .2s;
+        }
+        .footer-social a:hover svg {
+            stroke: var(--accent);
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* ===== Scroll animations ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .7s ease, transform .7s cubic-bezier(.16, 1, .3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Mobile Nav Overlay ===== */
+        .nav-links.mobile-open {
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: rgba(7, 7, 7, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 24px;
+            gap: 20px;
+            font-size: 16px;
+            border-radius: 0 0 20px 20px;
+            z-index: 99;
+        }
+        .nav-links.mobile-open a {
+            padding: 12px 16px;
+            border-radius: 12px;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 1100px) {
+            :root {
+                --card-width: min(700px, 82vw);
+            }
+            .carousel-stage {
+                height: 440px;
+            }
+            .carousel-card {
+                height: 400px;
+                border-radius: 24px;
+            }
+            .carousel-card[data-pos="-2"],
+            .carousel-card[data-pos="2"] {
+                opacity: 0.12;
+            }
+        }
+
+        @media (max-width: 900px) {
+            :root {
+                --card-width: min(560px, 78vw);
+            }
+            nav {
+                padding: 16px 24px;
+            }
+            nav.scrolled {
+                padding: 12px 24px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .nav-links.mobile-open {
+                display: flex;
+            }
+            .nav-cta.nav-cta-primary {
+                display: none;
+            }
+            .nav-hamburger {
+                display: flex;
+            }
+            .hero {
+                padding: 100px 24px 60px;
+            }
+            .carousel-wrap {
+                min-height: 480px;
+            }
+            .carousel-stage {
+                height: 340px;
+                margin-bottom: 24px;
+            }
+            .carousel-card {
+                height: 300px;
+                border-radius: 22px;
+            }
+            .carousel-card[data-pos="-2"],
+            .carousel-card[data-pos="2"],
+            .carousel-card[data-pos="-3"],
+            .carousel-card[data-pos="3"],
+            .carousel-card[data-pos="-4"],
+            .carousel-card[data-pos="4"] {
+                opacity: 0;
+                pointer-events: none;
+            }
+            .carousel-overlay-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 16px;
+            }
+            .carousel-overlay-btn.prev {
+                left: 6px;
+            }
+            .carousel-overlay-btn.next {
+                right: 6px;
+            }
+            .carousel-details h2 {
+                font-size: 24px;
+            }
+            .projects-grid,
+            .caps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            section {
+                padding: 64px 24px;
+            }
+            .stats-bar {
+                gap: 32px;
+                padding: 40px 24px;
+            }
+            .stat-item:not(:last-child)::after {
+                inset-inline-end: -16px;
+            }
+            .footer-inner {
+                flex-direction: column;
+            }
+            .footer-links {
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            :root {
+                --card-width: min(400px, 88vw);
+            }
+            .carousel-stage {
+                height: 280px;
+                margin-bottom: 16px;
+            }
+            .carousel-card {
+                height: 240px;
+                border-radius: 18px;
+            }
+            .carousel-card[data-pos="-1"],
+            .carousel-card[data-pos="1"] {
+                opacity: 0.3;
+            }
+            .projects-grid,
+            .caps-grid {
+                grid-template-columns: 1fr;
+            }
+            .carousel-overlay-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --card-width: min(300px, 90vw);
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .carousel-wrap {
+                min-height: 380px;
+                margin-top: 40px;
+            }
+            .carousel-tabs {
+                gap: 6px;
+                margin-bottom: 20px;
+            }
+            .carousel-tab-btn {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+            .carousel-stage {
+                height: 220px;
+                margin-bottom: 16px;
+            }
+            .carousel-card {
+                height: 180px;
+                border-radius: 16px;
+            }
+            .carousel-card[data-pos="-1"],
+            .carousel-card[data-pos="1"],
+            .carousel-card[data-pos="-2"],
+            .carousel-card[data-pos="2"],
+            .carousel-card[data-pos="-3"],
+            .carousel-card[data-pos="3"],
+            .carousel-card[data-pos="-4"],
+            .carousel-card[data-pos="4"] {
+                opacity: 0;
+                pointer-events: none;
+            }
+            .carousel-overlay-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+            .carousel-overlay-btn.prev {
+                left: 2px;
+            }
+            .carousel-overlay-btn.next {
+                right: 2px;
+            }
+            .carousel-details h2 {
+                font-size: 20px;
+            }
+            .carousel-details p {
+                font-size: 13px;
+            }
+            .team-card {
+                padding: 24px 16px;
+            }
+            .team-card .bio-section {
+                padding: 12px 14px;
+                margin-bottom: 14px;
+            }
+            .team-card .avatar {
+                width: 64px;
+                height: 64px;
+                font-size: 26px;
+                margin-bottom: 16px;
+            }
+            .team-card h3 {
+                font-size: 18px;
+            }
+            .team-card .role {
+                margin-bottom: 20px;
+                font-size: 13px;
+            }
+            .stats-bar {
+                gap: 20px;
+                padding: 30px 16px;
+            }
+            .stat-item .stat-num {
+                font-size: 26px;
+            }
+            .stat-item .stat-label {
+                font-size: 11px;
+            }
+            .stat-item:not(:last-child)::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <div class="ambient-glow" id="ambientGlow"></div>
+
+    <!-- ===== Navigation ===== -->
+    <nav id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-logo">
+            <img src="images/lxd-logo.jpg" alt="LXDS Logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+            style="height:32px;width:auto;" />
+            <span style="display:none;align-items:center;gap:6px;font-size:20px;font-weight:800;">
+                <span class="logo-dot"></span> LXDS
+            </span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#projects" data-i18n="nav-projects">المشاريع</a>
+            <a href="#capabilities" data-i18n="nav-capabilities">الخبرات</a>
+            <a href="#team" data-i18n="nav-team">الفريق</a>
+            <a href="#contact" data-i18n="nav-contact">اتصل بنا</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+            <button class="nav-cta lang-switch" id="langSwitchBtn" aria-label="Switch language to English" style="margin-inline-end:4px;font-weight:700;min-width:48px;padding:10px 16px;">EN</button>
+            <button class="nav-cta nav-cta-primary" id="navCtaBtn" data-i18n="nav-cta" aria-label="Contact us">تواصل معنا</button>
+        </div>
+        <button class="nav-hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-badge" data-i18n="hero-badge">
+            <span class="dot"></span>
+            صُنع في العراق
+        </div>
+        <h1 data-i18n="hero-title">نبني<br /><span class="accent">المستقبل</span></h1>
+        <p data-i18n="hero-subtitle">منظومة متكاملة من أدوات الذكاء الاصطناعي، البنية التحتية، والبرمجيات — صُممت في العراق للعالم.</p>
+
+        <div class="carousel-wrap" aria-roledescription="carousel" aria-label="Featured projects">
+            <!-- Tabs -->
+            <div class="carousel-tabs" id="carouselTabs" role="tablist" aria-label="Project categories"></div>
+
+            <!-- 3D Carousel Stage -->
+            <div class="carousel-stage" id="carouselStage" aria-live="polite">
+                <!-- Cards injected by JS -->
+                <button class="carousel-overlay-btn prev" id="carouselPrev" aria-label="Previous project">←</button>
+                <button class="carousel-overlay-btn next" id="carouselNext" aria-label="Next project">→</button>
+            </div>
+
+            <!-- Details -->
+            <div class="carousel-details" id="carouselDetails">
+                <div class="details-header">
+                    <h2 id="carouselTitle">LXD API</h2>
+                    <a class="details-link" id="carouselLink" href="#" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+                <p id="carouselDesc">Next-Generation AI API Platform</p>
+                <div class="details-tech" id="carouselTech"></div>
+                <a class="details-visit-btn" id="carouselVisitBtn" href="#" target="_blank" rel="noopener">
+                    <span data-i18n="visit-site">زيارة الموقع</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <div class="stats-bar reveal">
+        <div class="stat-item">
+            <div class="stat-num">+6</div>
+            <div class="stat-label" data-i18n="stats-projects">مشاريع نشطة</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num" data-count="37" data-suffix="K+">0</div>
+            <div class="stat-label" data-i18n="stats-rust">سطر كود رستم</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num" data-count="50" data-suffix="K+">0</div>
+            <div class="stat-label" data-i18n="stats-users">مستخدم</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">+8</div>
+            <div class="stat-label" data-i18n="stats-models">نماذج ذكاء</div>
+        </div>
+    </div>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="reveal">
+        <div class="reveal">
+            <div class="section-label" data-i18n="section-work-label">أعمالنا</div>
+            <h2 class="section-title" data-i18n="section-work-title">المنظومة التقنية</h2>
+            <p class="section-desc" data-i18n="section-work-desc">كل مشروع في عائلة LXDS — من واجهات برمجة التطبيقات إلى أدوات التيرمينال — تم بناؤه بواسطة فريق صغير برؤية طموحة.</p>
+        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- ===== Capabilities ===== -->
+    <section id="capabilities" class="reveal">
+        <div class="reveal">
+            <div class="section-label" data-i18n="section-caps-label">ماذا نفعل</div>
+            <h2 class="section-title" data-i18n="section-caps-title">القدرات والخبرات</h2>
+            <p class="section-desc" data-i18n="section-caps-desc">من برمجة الأنظمة بلغة Rust إلى البنية التحتية الموزعة للذكاء الاصطناعي — التقنيات التي تقف خلف منظومة LXDS.</p>
+        </div>
+        <div class="caps-grid">
+            <div class="cap-card reveal">
+                <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h8"/><path d="M4 12h12"/><path d="M4 6h16"/><path d="M18 16l4 4-4 4"/><path d="M6 8l-4 4 4 4"/></svg></div>
+                <h3 data-i18n="cap-sys-title">برمجة الأنظمة</h3>
+                <p data-i18n="cap-sys-desc">تطوير أدوات سريعة بلغة Rust للواجهات النصية (TUI)، التشفير، والبحث المتجهي.</p>
+            </div>
+            <div class="cap-card reveal">
+                <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2a15 15 0 0 1 0 20"/><path d="M12 2a15 15 0 0 0 0 20"/></svg></div>
+                <h3 data-i18n="cap-ai-title">خدمات الذكاء الاصطناعي</h3>
+                <p data-i18n="cap-ai-desc">بوابات ربط النماذج، والتوجيه الذكي، ومصفوفات توليد الصور.</p>
+            </div>
+            <div class="cap-card reveal">
+                <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/><path d="M12 13v4"/><path d="M10 15h4"/></svg></div>
+                <h3 data-i18n="cap-cloud-title">البنية التحتية السحابية</h3>
+                <p data-i18n="cap-cloud-desc">استضافة وإدارة قواعد البيانات والشبكات الموزعة بشكل مستقر للذكاء الاصطناعي.</p>
+            </div>
+            <div class="cap-card reveal">
+                <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="12" rx="3"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/><path d="M9 17c.5.5 1.5 1 3 1s2.5-.5 3-1"/><path d="M9 5c0-1 1-2 3-2s3 1 3 2v3H9V5z"/><circle cx="19" cy="6" r="2" fill="currentColor" stroke="none"/></svg></div>
+                <h3 data-i18n="cap-bots-title">منظومة البوتات</h3>
+                <p data-i18n="cap-bots-desc">بوتات تليجرام متطورة تخدم ملايين الطلبات لتنزيل الوسائط والبحث الأوتوماتيكي.</p>
+            </div>
+            <div class="cap-card reveal">
+                <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/><path d="M3 17l4-4 3 3 3-3 4 4"/><circle cx="18" cy="6" r="1.5" fill="currentColor"/></svg></div>
+                <h3 data-i18n="cap-img-title">توليد الصور</h3>
+                <p data-i18n="cap-img-desc">منظومة Emaj المكونة من 8 نماذج تغطي توليد الصور، التجسيد ثلاثي الأبعاد، وتوليد الفضاء الافتراضي.</p>
+            </div>
+            <div class="cap-card reveal">
+                <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg></div>
+                <h3 data-i18n="cap-dev-title">أدوات المطورين</h3>
+                <p data-i18n="cap-dev-desc">مساعدين برمجين في التيرمينال، تحليل الكود، ذاكرة الوكيل المتطورة، وتصميم البروتوكولات.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Team ===== -->
+    <section id="team" class="reveal">
+        <div class="reveal">
+            <div class="section-label" data-i18n="section-team-label">مؤسس المشروع</div>
+            <h2 class="section-title" data-i18n="section-team-title">مرتضى محمود جابر</h2>
+            <p class="section-desc" data-i18n="section-team-desc">نبني بنية تحتية متطورة للذكاء الاصطناعي وأدوات المطورين من العراق.</p>
+        </div>
+        <div class="team-single-container">
+            <div class="team-card reveal">
+                <div class="avatar">
+                    <img src="images/photo_2025-12-14_16-26-29.jpg" alt="CEO Avatar"
+                    onerror="this.style.display='none';this.parentElement.textContent='م';"
+                    style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+                </div>
+                <h3>مرتضى محمود جابر</h3>
+                <div class="role" data-i18n="team-role">المؤسس والمدير التنفيذي — LXD</div>
+
+                <div class="bio-section">
+                    <h4 data-i18n="team-edu-title">التعليم والشهادات</h4>
+                    <ul class="bio-list">
+                        <li><span data-i18n="team-edu-1"><strong>ماجستير ذكاء اصطناعي</strong> — جامعة تكنولوجيا المعلومات والاتصالات</span></li>
+                        <li><span data-i18n="team-edu-2"><strong>بكالوريوس هندسة حاسبات</strong> — جامعة بغداد</span></li>
+                    </ul>
+                </div>
+
+                <div class="bio-section">
+                    <h4 data-i18n="team-track-title">مشاريع منجزة وبصمة تقنية</h4>
+                    <ul class="bio-list">
+                        <li><span data-i18n="team-track-1">بناء <strong>منصة LXD API</strong> و<strong>البنية التحتية لـ LXD Host</strong></span></li>
+                        <li><span data-i18n="team-track-2">تطوير <strong>عائلة نماذج Emaj لتوليد الصور</strong> ومساعد <strong>Saria AI</strong></span></li>
+                        <li><span data-i18n="team-track-3">تطوير <strong>منظومة بوتات SpyingMedia</strong> (أكثر من 13 بوت تخدم ملايين الطلبات)</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="reveal">
+        <div class="reveal" style="text-align:center;">
+            <div class="section-label" data-i18n="contact-label">تواصل</div>
+            <h2 class="section-title" data-i18n="contact-title">تواصل معنا</h2>
+            <p class="section-desc" style="margin:0 auto 40px;" data-i18n="contact-desc">
+                نبني المستقبل من العراق. هل لديك فكرة مشروع، شراكة، أو تريد التحية فقط؟
+            </p>
+            <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+                <a href="https://github.com/Ali-Jemo" target="_blank" rel="noopener" class="nav-cta">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.167 6.839 9.49.5.09.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.342-3.369-1.342-.455-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.577.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                    GitHub
+                </a>
+                <a href="https://t.me/alijemo" target="_blank" rel="noopener" class="nav-cta">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 4.5l-19 7.5 7 2.5 3 8 9-18z"/></svg>
+                    Telegram
+                </a>
+                <a href="https://discord.gg/XM8jSm86" target="_blank" rel="noopener" class="nav-cta">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 16c-4-1-5-4-5-4 3-2 6-2 6-2s3 0 6 2c0 0-1 3-5 4zm-1 2c1 1 3 2 4 2s3-1 4-2"/><path d="M8 14c1 1 3 2 4 2s3-1 4-2"/><circle cx="15" cy="10" r=".5" fill="currentColor"/><circle cx="9" cy="10" r=".5" fill="currentColor"/><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/></svg>
+                    Discord
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer id="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="nav-logo">
+                    <img src="images/lxd-logo.jpg" alt="LXDS Logo"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                    style="height:32px;width:auto;" />
+                    <span style="display:none;align-items:center;gap:6px;font-size:20px;font-weight:800;">
+                        <span class="logo-dot"></span> LXDS
+                    </span>
+                </div>
+                <p data-i18n="footer-desc">منظومة تقنية عراقية لبناء البنية التحتية للذكاء الاصطناعي وأدوات المطورين والحلول الذكية.</p>
+                <div class="footer-social">
+                    <a href="https://github.com/lxd-org" target="_blank" rel="noopener" aria-label="GitHub Org">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.167 6.839 9.49.5.09.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.342-3.369-1.342-.455-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.577.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                    </a>
+                    <a href="https://t.me/lxd" target="_blank" rel="noopener" aria-label="Telegram LXD">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M21.5 4.5l-19 7.5 7 2.5 3 8 9-18z"/></svg>
+                    </a>
+                    <a href="https://tiktok.com/@lxd.iq" target="_blank" rel="noopener" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </a>
+                    <a href="https://discord.gg/XM8jSm86" target="_blank" rel="noopener" aria-label="Discord">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M9 16c-4-1-5-4-5-4 3-2 6-2 6-2s3 0 6 2c0 0-1 3-5 4zm-1 2c1 1 3 2 4 2s3-1 4-2"/><path d="M8 14c1 1 3 2 4 2s3-1 4-2"/><circle cx="15" cy="10" r=".5" fill="currentColor"/><circle cx="9" cy="10" r=".5" fill="currentColor"/><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="col">
+                    <h4 data-i18n="footer-platforms">المنصات</h4>
+                    <a href="https://api.lxds.org" target="_blank" rel="noopener">LXD API</a>
+                    <a href="https://host.lxds.org" target="_blank" rel="noopener">LXD Host</a>
+                    <a href="https://coder.lxds.org" target="_blank" rel="noopener">LXD Coder</a>
+                    <a href="https://github.com/lxd-org/lxd" target="_blank" rel="noopener">LXD CLI</a>
+                    <a href="https://lxds.vercel.app" target="_blank" rel="noopener">LXD Vercel</a>
+                </div>
+                <div class="col">
+                    <h4 data-i18n="footer-ecosystem">الإيكو سيستم</h4>
+                    <a href="https://api.lxds.org" target="_blank" rel="noopener">Emaj Studio</a>
+                    <a href="https://t.me/SpyingMedia_Bot" target="_blank" rel="noopener">SpyingMedia</a>
+                    <a href="https://menu.lxds.org" target="_blank" rel="noopener">Menu Service</a>
+                    <a href="https://gametest.lxds.org" target="_blank" rel="noopener">Game Test</a>
+                    <a href="https://graduate.lxds.org" target="_blank" rel="noopener">Graduation</a>
+                </div>
+                <div class="col">
+                    <h4 data-i18n="footer-links-h">روابط سريعة</h4>
+                    <a href="https://lxd.iq" target="_blank" rel="noopener">lxd.iq</a>
+                    <a href="https://www.lxds.org" target="_blank" rel="noopener">lxds.org</a>
+                    <a href="https://iraqpss.lxds.org" target="_blank" rel="noopener">Iraq PSS</a>
+                    <a href="https://ali.lxds.org" target="_blank" rel="noopener">ali.lxds.org</a>
+                    <a href="https://github.com/Ali-Jemo/lxd-cli" target="_blank" rel="noopener">GitHub Repo</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-i18n="footer-copy">&copy; 2026 LXDS. All rights reserved.</span>
+            <span data-i18n="footer-built">Built with Rust &amp; copper — from Iraq</span>
+        </div>
+    </footer>
+
+    <!-- ===== Complete Application Script ===== -->
+    <script>
+        (function() {
+            // ─────────────────────────────────────
+            // 0. Service Worker Cleanup
+            // ─────────────────────────────────────
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(function(regs) {
+                    (regs || []).forEach(function(r) { r.unregister(); });
+                }).catch(function() {});
+            }
+            if (window.caches) {
+                caches.keys().then(function(keys) {
+                    (keys || []).forEach(function(k) { caches.delete(k); });
+                }).catch(function() {});
+            }
+
+            // ─────────────────────────────────────
+            // 1. i18n Translations
+            // ─────────────────────────────────────
+            const translations = {
+                ar: {
+                    'nav-projects': 'المشاريع',
+                    'nav-capabilities': 'الخبرات',
+                    'nav-team': 'الفريق',
+                    'nav-contact': 'اتصل بنا',
+                    'nav-cta': 'تواصل معنا',
+                    'hero-badge': 'صُنع في العراق',
+                    'hero-title': 'نبني<br /><span class="accent">المستقبل</span>',
+                    'hero-subtitle': 'منظومة متكاملة من أدوات الذكاء الاصطناعي، البنية التحتية، والبرمجيات — صُممت في العراق للعالم.',
+                    'stats-projects': 'مشاريع نشطة',
+                    'stats-rust': 'سطر كود رستم',
+                    'stats-users': 'مستخدم',
+                    'stats-models': 'نماذج ذكاء',
+                    'section-work-label': 'أعمالنا',
+                    'section-work-title': 'المنظومة التقنية',
+                    'section-work-desc': 'كل مشروع في عائلة LXDS — من واجهات برمجة التطبيقات إلى أدوات التيرمينال — تم بناؤه بواسطة فريق صغير برؤية طموحة.',
+                    'section-caps-label': 'ماذا نفعل',
+                    'section-caps-title': 'القدرات والخبرات',
+                    'section-caps-desc': 'من برمجة الأنظمة بلغة Rust إلى البنية التحتية الموزعة للذكاء الاصطناعي — التقنيات التي تقف خلف منظومة LXDS.',
+                    'cap-sys-title': 'برمجة الأنظمة',
+                    'cap-sys-desc': 'تطوير أدوات سريعة بلغة Rust للواجهات النصية (TUI)، التشفير، والبحث المتجهي.',
+                    'cap-ai-title': 'خدمات الذكاء الاصطناعي',
+                    'cap-ai-desc': 'بوابات ربط النماذج، والتوجيه الذكي، ومصفوفات توليد الصور.',
+                    'cap-cloud-title': 'البنية التحتية السحابية',
+                    'cap-cloud-desc': 'استضافة وإدارة قواعد البيانات والشبكات الموزعة بشكل مستقر للذكاء الاصطناعي.',
+                    'cap-bots-title': 'منظومة البوتات',
+                    'cap-bots-desc': 'بوتات تليجرام متطورة تخدم ملايين الطلبات لتنزيل الوسائط والبحث الأوتوماتيكي.',
+                    'cap-img-title': 'توليد الصور',
+                    'cap-img-desc': 'منظومة Emaj المكونة من 8 نماذج تغطي توليد الصور، التجسيد ثلاثي الأبعاد، وتوليد الفضاء الافتراضي.',
+                    'cap-dev-title': 'أدوات المطورين',
+                    'cap-dev-desc': 'مساعدين برمجين في التيرمينال، تحليل الكود، ذاكرة الوكيل المتطورة، وتصميم البروتوكولات.',
+                    'section-team-label': 'مؤسس المشروع',
+                    'section-team-title': 'مرتضى محمود جابر',
+                    'section-team-desc': 'نبني بنية تحتية متطورة للذكاء الاصطناعي وأدوات المطورين من العراق.',
+                    'team-role': 'المؤسس والمدير التنفيذي — LXD',
+                    'team-edu-title': 'التعليم والشهادات',
+                    'team-edu-1': '<strong>ماجستير ذكاء اصطناعي</strong> — جامعة تكنولوجيا المعلومات والاتصالات',
+                    'team-edu-2': '<strong>بكالوريوس هندسة حاسبات</strong> — جامعة بغداد',
+                    'team-track-title': 'مشاريع منجزة وبصمة تقنية',
+                    'team-track-1': 'بناء <strong>منصة LXD API</strong> و<strong>البنية التحتية لـ LXD Host</strong>',
+                    'team-track-2': 'تطوير <strong>عائلة نماذج Emaj لتوليد الصور</strong> ومساعد <strong>Saria AI</strong>',
+                    'team-track-3': 'تطوير <strong>منظومة بوتات SpyingMedia</strong> (أكثر من 13 بوت تخدم ملايين الطلبات)',
+                    'contact-label': 'تواصل',
+                    'contact-title': 'تواصل معنا',
+                    'contact-desc': 'نبني المستقبل من العراق. هل لديك فكرة مشروع، شراكة، أو تريد التحية فقط؟',
+                    'footer-desc': 'منظومة تقنية عراقية لبناء البنية التحتية للذكاء الاصطناعي وأدوات المطورين والحلول الذكية.',
+                    'footer-platforms': 'المنصات',
+                    'footer-ecosystem': 'الإيكو سيستم',
+                    'footer-links-h': 'روابط سريعة',
+                    'footer-copy': '&copy; 2026 LXDS. All rights reserved.',
+                    'footer-built': 'Built with Rust & copper — from Iraq',
+                    'visit-site': 'زيارة الموقع',
+                    'tab-all': 'الكل',
+                    'tab-apis': 'APIs',
+                    'tab-tools': 'أدوات',
+                    'tab-bots': 'بوتات',
+                    'tab-ai': 'ذكاء اصطناعي',
+                },
+                en: {
+                    'nav-projects': 'Projects',
+                    'nav-capabilities': 'Capabilities',
+                    'nav-team': 'Team',
+                    'nav-contact': 'Contact',
+                    'nav-cta': 'Get in Touch',
+                    'hero-badge': 'Made in Iraq',
+                    'hero-title': 'We Build<br /><span class="accent">the Future</span>',
+                    'hero-subtitle': 'A complete ecosystem of AI tools, infrastructure, and software — crafted in Iraq for the world.',
+                    'stats-projects': 'Active Projects',
+                    'stats-rust': 'Lines of Rust',
+                    'stats-users': 'Users',
+                    'stats-models': 'AI Models',
+                    'section-work-label': 'Our Work',
+                    'section-work-title': 'The Tech Ecosystem',
+                    'section-work-desc': 'Every project in the LXDS family — from APIs to terminal tools — is built by a small team with an ambitious vision.',
+                    'section-caps-label': 'What We Do',
+                    'section-caps-title': 'Capabilities & Expertise',
+                    'section-caps-desc': 'From systems programming in Rust to distributed AI infrastructure — the technologies powering the LXDS ecosystem.',
+                    'cap-sys-title': 'Systems Programming',
+                    'cap-sys-desc': 'Fast Rust-powered tools for TUI, cryptography, and vector search.',
+                    'cap-ai-title': 'AI Services',
+                    'cap-ai-desc': 'Model gateways, intelligent routing, and image generation arrays.',
+                    'cap-cloud-title': 'Cloud Infrastructure',
+                    'cap-cloud-desc': 'Stable hosting and management of databases and distributed networks for AI.',
+                    'cap-bots-title': 'Bot Ecosystem',
+                    'cap-bots-desc': 'Advanced Telegram bots serving millions of requests for media downloads and automated search.',
+                    'cap-img-title': 'Image Generation',
+                    'cap-img-desc': 'The Emaj ecosystem with 8 models covering image gen, 3D rendering, and virtual space generation.',
+                    'cap-dev-title': 'Developer Tools',
+                    'cap-dev-desc': 'Terminal coding assistants, code analysis, advanced agent memory, and protocol design.',
+                    'section-team-label': 'Project Founder',
+                    'section-team-title': 'Murtadha Mahmood Jaber',
+                    'section-team-desc': 'Building advanced AI infrastructure and developer tools from Iraq.',
+                    'team-role': 'Founder & CEO — LXD',
+                    'team-edu-title': 'Education & Certifications',
+                    'team-edu-1': '<strong>MSc Artificial Intelligence</strong> — University of Information Technology & Communications',
+                    'team-edu-2': '<strong>BSc Computer Engineering</strong> — University of Baghdad',
+                    'team-track-title': 'Completed Projects & Technical Footprint',
+                    'team-track-1': 'Built the <strong>LXD API platform</strong> and <strong>LXD Host infrastructure</strong>',
+                    'team-track-2': 'Developed the <strong>Emaj image generation model family</strong> and <strong>Saria AI assistant</strong>',
+                    'team-track-3': 'Developed the <strong>SpyingMedia bot ecosystem</strong> (over 13 bots serving millions of requests)',
+                    'contact-label': 'Contact',
+                    'contact-title': 'Get in Touch',
+                    'contact-desc': 'Building the future from Iraq. Have a project idea, partnership, or just want to say hi?',
+                    'footer-desc': 'An Iraqi tech ecosystem building AI infrastructure, developer tools, and intelligent solutions.',
+                    'footer-platforms': 'Platforms',
+                    'footer-ecosystem': 'Ecosystem',
+                    'footer-links-h': 'Quick Links',
+                    'footer-copy': '&copy; 2026 LXDS. All rights reserved.',
+                    'footer-built': 'Built with Rust & copper — from Iraq',
+                    'visit-site': 'Visit Website',
+                    'tab-all': 'All',
+                    'tab-apis': 'APIs',
+                    'tab-tools': 'Tools',
+                    'tab-bots': 'Bots',
+                    'tab-ai': 'AI',
+                }
+            };
+
+            let currentLang = 'ar';
+
+            function t(key) {
+                return translations[currentLang]?.[key] || translations['ar'][key] || key;
+            }
+
+            function updateAllI18n() {
+                document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                    const key = el.getAttribute('data-i18n');
+                    const translated = t(key);
+                    if (translated && key !== 'hero-title') {
+                        el.innerHTML = translated;
+                    } else if (key === 'hero-title') {
+                        el.innerHTML = translated;
+                    }
+                });
+                // Update document direction
+                document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+                document.documentElement.lang = currentLang;
+                document.getElementById('langSwitchBtn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+                document.getElementById('langSwitchBtn').setAttribute('aria-label',
+                    currentLang === 'ar' ? 'Switch language to English' : 'تبديل اللغة إلى العربية');
+                // Update carousel details
+                updateCarouselDetails();
+                // Update projects grid
+                renderProjectsGrid();
+            }
+
+            document.getElementById('langSwitchBtn').addEventListener('click', function() {
+                currentLang = currentLang === 'ar' ? 'en' : 'ar';
+                updateAllI18n();
+                // Re-render carousel tabs
+                renderCarouselTabs();
+                // Reset carousel to show all
+                currentFilter = 'all';
+                filteredProjects = [...allProjects];
+                currentCarouselIndex = 0;
+                renderCarouselCards();
+                updateCarouselDetails();
+                // Update active tab
+                document.querySelectorAll('.carousel-tab-btn').forEach(function(btn, i) {
+                    btn.classList.toggle('active', i === 0);
+                });
+            });
+
+            // ─────────────────────────────────────
+            // 2. Project Data
+            // ─────────────────────────────────────
+            const allProjects = [{
+                id: 'lxd-api',
+                title: 'LXD API',
+                category: 'apis',
+                descAr: 'منصة واجهات برمجة تطبيقات ذكاء اصطناعي من الجيل التالي مع توجيه ذكي للنماذج.',
+                descEn: 'Next-generation AI API platform with intelligent model routing.',
+                tech: ['Rust', 'Axum', 'PostgreSQL', 'Redis'],
+                color: '#1a1a2e',
+                url: 'https://api.lxds.org',
+                status: 'live',
+                domain: 'api.lxds.org',
+                image: 'images/api.webp',
+                imagePos: 'center 10%',
+            }, {
+                id: 'lxd-host',
+                title: 'LXD Host',
+                category: 'tools',
+                descAr: 'بنية تحتية سحابية موزعة للاستضافة وإدارة قواعد البيانات.',
+                descEn: 'Distributed cloud infrastructure for hosting and database management.',
+                tech: ['Docker', 'Kubernetes', 'Nginx', 'Rust'],
+                color: '#0d1b2a',
+                url: 'https://host.lxds.org',
+                status: 'live',
+                domain: 'host.lxds.org',
+                image: 'images/host.webp',
+                imagePos: 'center center',
+            }, {
+                id: 'emaj-studio',
+                title: 'Emaj Studio',
+                category: 'ai',
+                descAr: 'منظومة من 8 نماذج لتوليد الصور والتجسيد ثلاثي الأبعاد والفضاء الافتراضي.',
+                descEn: 'An ecosystem of 8 models for image generation, 3D rendering, and virtual space.',
+                tech: ['Python', 'PyTorch', 'Diffusers', 'CUDA'],
+                color: '#1a0a2e',
+                url: 'https://api.lxds.org',
+                status: 'live',
+                domain: 'emaj.lxds.org',
+                image: 'images/photo_2025-12-14_16-26-29.jpg',
+                imagePos: 'center center',
+            }, {
+                id: 'spying-media',
+                title: 'SpyingMedia',
+                category: 'bots',
+                descAr: 'منظومة بوتات تليجرام (أكثر من 13 بوت) تخدم ملايين الطلبات لتنزيل الوسائط.',
+                descEn: 'Telegram bot ecosystem (13+ bots) serving millions of media download requests.',
+                tech: ['Python', 'Telegram API', 'AsyncIO', 'MongoDB'],
+                color: '#1a1a0e',
+                url: 'https://t.me/SpyingMedia_Bot',
+                status: 'live',
+                domain: 't.me/SpyingMedia_Bot',
+                image: 'images/spyingmedia.png',
+                imagePos: 'center center',
+            }, {
+                id: 'lxd-cli',
+                id: 'lxd-coder',
+                title: 'LXD Coder',
+                category: 'tools',
+                descAr: 'مساعد برمجي في التيرمينال مع تحليل متطور للكود وذاكرة وكيل.',
+                descEn: 'Terminal coding assistant with advanced code analysis and agent memory.',
+                tech: ['Rust', 'LLM', 'Vector DB', 'TUI'],
+                color: '#0a1a1a',
+                url: 'https://coder.lxds.org',
+                status: 'beta',
+                domain: 'coder.lxds.org',
+                image: 'images/lxd-logo.jpg',
+                imagePos: 'center center',
+            }, {
+                id: 'lxd-cli',
+                title: 'LXD CLI',
+                category: 'tools',
+                descAr: 'أداة واجهة نصية شاملة لإدارة المنظومة بالكامل من التيرمينال.',
+                descEn: 'Comprehensive CLI tool to manage the entire ecosystem from the terminal.',
+                tech: ['Rust', 'Clap', 'Tokio', 'Ratatui'],
+                color: '#0a0a1a',
+                url: 'https://github.com/lxd-org/lxd',
+                status: 'live',
+                domain: 'github.com/lxd-org/lxd',
+                image: 'images/cli.webp',
+                imagePos: 'center 10%',
+            }, {
+                id: 'saria-ai',
+                title: 'Saria AI',
+                category: 'ai',
+                descAr: 'مساعد ذكاء اصطناعي متقدم مع قدرات محادثة متطورة وذاكرة سياقية.',
+                descEn: 'Advanced AI assistant with sophisticated conversational abilities and contextual memory.',
+                tech: ['Python', 'LangChain', 'Vector DB', 'FastAPI'],
+                color: '#1e0a1a',
+                url: 'https://api.lxds.org',
+                status: 'live',
+                domain: 'saria.lxds.org',
+            }];
+
+            let filteredProjects = [...allProjects];
+            let currentFilter = 'all';
+            let currentCarouselIndex = 0;
+
+            function getProjectDesc(project) {
+                return currentLang === 'ar' ? project.descAr : project.descEn;
+            }
+
+            // ─────────────────────────────────────
+            // 3. Carousel
+            // ─────────────────────────────────────
+            const carouselStage = document.getElementById('carouselStage');
+            const carouselTabsContainer = document.getElementById('carouselTabs');
+            const carouselPrev = document.getElementById('carouselPrev');
+            const carouselNext = document.getElementById('carouselNext');
+            const carouselTitle = document.getElementById('carouselTitle');
+            const carouselDesc = document.getElementById('carouselDesc');
+            const carouselTech = document.getElementById('carouselTech');
+            const carouselLink = document.getElementById('carouselLink');
+            const carouselVisitBtn = document.getElementById('carouselVisitBtn');
+
+            function renderCarouselCards() {
+                const count = filteredProjects.length;
+                if (count === 0) return;
+
+                // Ensure currentCarouselIndex is valid
+                if (currentCarouselIndex >= count) currentCarouselIndex = 0;
+                if (currentCarouselIndex < 0) currentCarouselIndex = count - 1;
+
+                // Persistent card pool keyed by project id, so changing data-pos
+                // animates via CSS transition instead of re-creating the node.
+                if (!carouselStage._cardPool) carouselStage._cardPool = {};
+                const pool = carouselStage._cardPool;
+                const neededIds = new Set(filteredProjects.map(function(p) { return p.id; }));
+
+                // Drop pool cards that are no longer in the filtered set
+                Object.keys(pool).forEach(function(id) {
+                    if (!neededIds.has(id)) {
+                        if (pool[id] && pool[id].parentNode) pool[id].parentNode.removeChild(pool[id]);
+                        delete pool[id];
+                    }
+                });
+
+                // Place every project on the stage. The ACTIVE project
+                // (currentCarouselIndex) is centered at pos 0 so it always
+                // matches the details panel below. The rest fan out to
+                // circular offsets (-1, +1, -2, +2, ...) for the 3D coverflow.
+                for (let i = 0; i < count; i++) {
+                    const projectIndex = i;
+                    const rel = (projectIndex - currentCarouselIndex + count) % count;
+                    const pos = rel <= count / 2 ? rel : rel - count;
+                    const project = filteredProjects[projectIndex];
+
+                    let card = pool[project.id];
+                    if (!card) {
+                        card = document.createElement('div');
+                        card.className = 'carousel-card';
+                        card.setAttribute('role', 'group');
+                        card.setAttribute('aria-roledescription', 'slide');
+                        card.addEventListener('click', function() {
+                            const idx = parseInt(card.getAttribute('data-project-index'));
+                            if (idx !== currentCarouselIndex && idx >= 0 && idx < filteredProjects.length) {
+                                currentCarouselIndex = idx;
+                                renderCarouselCards();
+                                updateCarouselDetails();
+                                if (typeof bumpAutoRotate === 'function') bumpAutoRotate();
+                            }
+                        });
+                        pool[project.id] = card;
+                        // Insert before the overlay buttons so controls stay on top
+                        const prevBtn = carouselStage.querySelector('.carousel-overlay-btn.prev');
+                        carouselStage.insertBefore(card, prevBtn);
+                    }
+                    // Update attributes/content (cheap; does not reset the transition)
+                    card.setAttribute('data-project-index', projectIndex);
+                    card.setAttribute('aria-label', project.title);
+                    card.style.background = project.color || 'var(--surface)';
+                    const word = project.title.split(' ')[0];
+                    const label = project.domain || project.title;
+                    const img = project.image || '';
+                    const imgPos = project.imagePos || 'center center';
+                    // Rebuild inner content only when it actually changed
+                    if (card.dataset.word !== word || card.dataset.label !== label ||
+                        card.dataset.img !== img || card.dataset.imgpos !== imgPos) {
+                        card.dataset.word = word;
+                        card.dataset.label = label;
+                        card.dataset.img = img;
+                        card.dataset.imgpos = imgPos;
+                        const imgLayer = img ?
+                            '<img class="card-img" src="' + img + '" alt="" loading="lazy" ' +
+                            'style="object-position:' + imgPos + '" ' +
+                            'onerror="this.style.display=\'none\'" />' : '';
+                        card.innerHTML =
+                            imgLayer +
+                            '<div class="card-visual">' + word + '</div>' +
+                            '<div class="overlay-label">' + label + '</div>';
+                    }
+                    // Changing data-pos is what triggers the 3D transition
+                    card.setAttribute('data-pos', pos);
+                }
+
+                updateCarouselDetails();
+            }
+
+            function updateCarouselDetails() {
+                if (filteredProjects.length === 0) return;
+                const project = filteredProjects[currentCarouselIndex];
+                if (!project) return;
+                carouselTitle.textContent = project.title;
+                carouselDesc.textContent = getProjectDesc(project);
+                carouselTech.innerHTML = project.tech.map(function(t) { return '<span>' + t + '</span>'; }).join(
+                    '');
+                carouselLink.href = project.url;
+                carouselVisitBtn.href = project.url;
+            }
+
+            function renderCarouselTabs() {
+                const categories = [
+                    { id: 'all', labelKey: 'tab-all' },
+                    { id: 'apis', labelKey: 'tab-apis' },
+                    { id: 'tools', labelKey: 'tab-tools' },
+                    { id: 'bots', labelKey: 'tab-bots' },
+                    { id: 'ai', labelKey: 'tab-ai' },
+                ];
+                carouselTabsContainer.innerHTML = '';
+                categories.forEach(function(cat, index) {
+                    const btn = document.createElement('button');
+                    btn.className = 'carousel-tab-btn';
+                    btn.setAttribute('role', 'tab');
+                    btn.setAttribute('aria-selected', cat.id === currentFilter ? 'true' : 'false');
+                    btn.textContent = t(cat.labelKey);
+                    btn.dataset.filter = cat.id;
+                    if (cat.id === currentFilter) btn.classList.add('active');
+                    btn.addEventListener('click', function() {
+                        document.querySelectorAll('.carousel-tab-btn').forEach(function(b) {
+                            b.classList.remove('active');
+                            b.setAttribute('aria-selected', 'false');
+                        });
+                        btn.classList.add('active');
+                        btn.setAttribute('aria-selected', 'true');
+                        currentFilter = cat.id;
+                        filteredProjects = currentFilter === 'all' ?
+                            [...allProjects] :
+                            allProjects.filter(function(p) { return p.category === currentFilter; });
+                        currentCarouselIndex = 0;
+                        renderCarouselCards();
+                    });
+                    carouselTabsContainer.appendChild(btn);
+                });
+            }
+
+            carouselPrev.addEventListener('click', function() {
+                if (filteredProjects.length === 0) return;
+                currentCarouselIndex = (currentCarouselIndex - 1 + filteredProjects.length) % filteredProjects
+                    .length;
+                renderCarouselCards();
+            });
+
+            carouselNext.addEventListener('click', function() {
+                if (filteredProjects.length === 0) return;
+                currentCarouselIndex = (currentCarouselIndex + 1) % filteredProjects.length;
+                renderCarouselCards();
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft') {
+                    if (filteredProjects.length === 0) return;
+                    currentCarouselIndex = (currentCarouselIndex - 1 + filteredProjects.length) %
+                        filteredProjects.length;
+                    renderCarouselCards();
+                    bumpAutoRotate();
+                } else if (e.key === 'ArrowRight') {
+                    if (filteredProjects.length === 0) return;
+                    currentCarouselIndex = (currentCarouselIndex + 1) % filteredProjects.length;
+                    renderCarouselCards();
+                    bumpAutoRotate();
+                }
+            });
+
+            // Touch swipe support
+            let touchStartX = 0;
+            let touchEndX = 0;
+            carouselStage.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            carouselStage.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) {
+                        // Swipe left -> next
+                        currentCarouselIndex = (currentCarouselIndex + 1) % filteredProjects.length;
+                    } else {
+                        // Swipe right -> prev
+                        currentCarouselIndex = (currentCarouselIndex - 1 + filteredProjects.length) %
+                            filteredProjects.length;
+                    }
+                    renderCarouselCards();
+                    bumpAutoRotate();
+                }
+            });
+
+            // Auto-rotation
+            let autoRotateTimer = null;
+            const AUTO_ROTATE_INTERVAL = 2600;
+            function startAutoRotate() {
+                if (autoRotateTimer || filteredProjects.length <= 1) return;
+                autoRotateTimer = setInterval(function() {
+                    if (filteredProjects.length === 0) return;
+                    currentCarouselIndex = (currentCarouselIndex + 1) % filteredProjects.length;
+                    renderCarouselCards();
+                }, AUTO_ROTATE_INTERVAL);
+            }
+            function stopAutoRotate() {
+                if (autoRotateTimer) {
+                    clearInterval(autoRotateTimer);
+                    autoRotateTimer = null;
+                }
+            }
+            // Pause on hover/focus, resume when the pointer leaves
+            carouselStage.addEventListener('mouseenter', stopAutoRotate);
+            carouselStage.addEventListener('mouseleave', startAutoRotate);
+            carouselStage.addEventListener('focusin', stopAutoRotate);
+            carouselStage.addEventListener('focusout', startAutoRotate);
+            // Restart the timer after any manual navigation so it doesn't fire immediately
+            function bumpAutoRotate() {
+                stopAutoRotate();
+                startAutoRotate();
+            }
+            carouselPrev.addEventListener('click', bumpAutoRotate);
+            carouselNext.addEventListener('click', bumpAutoRotate);
+            startAutoRotate();
+
+            // ─────────────────────────────────────
+            // 4. Projects Grid
+            // ─────────────────────────────────────
+            function renderProjectsGrid() {
+                const grid = document.getElementById('projectsGrid');
+                if (!grid) return;
+                grid.innerHTML = '';
+                allProjects.forEach(function(project) {
+                    const card = document.createElement('div');
+                    card.className = 'project-card';
+                    card.innerHTML = `
+                <div class="p-visual" style="background:${project.color || 'var(--surface)'};">
+                  ${project.domain || ''}
+                </div>
+                <div class="p-body">
+                  <span class="p-status">${project.status === 'live' ? '● Live' : '◉ Beta'}</span>
+                  <h3>${project.title}</h3>
+                  <div class="p-domain">${project.domain || ''}</div>
+                  <p>${getProjectDesc(project)}</p>
+                  <div class="p-tech">
+                    ${project.tech.map(function(t){return '<span>'+t+'</span>';}).join('')}
+                  </div>
+                  <div class="p-meta">
+                    <span>${project.category.toUpperCase()}</span>
+                  </div>
+                </div>
+              `;
+                    card.addEventListener('click', function() {
+                        window.open(project.url, '_blank', 'noopener');
+                    });
+                    card.style.cursor = 'pointer';
+                    grid.appendChild(card);
+                });
+            }
+
+            // ─────────────────────────────────────
+            // 5. Scroll Progress
+            // ─────────────────────────────────────
+            const scrollProgress = document.getElementById('scrollProgress');
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+                scrollProgress.style.transform = 'scaleX(' + progress + ')';
+                scrollProgress.setAttribute('aria-valuenow', Math.round(progress * 100));
+            }, { passive: true });
+
+            // ─────────────────────────────────────
+            // 6. Nav Scroll Effect
+            // ─────────────────────────────────────
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }, { passive: true });
+
+            // ─────────────────────────────────────
+            // 7. Hamburger Menu
+            // ─────────────────────────────────────
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            hamburger.addEventListener('click', function() {
+                const isOpen = navLinks.classList.toggle('mobile-open');
+                hamburger.classList.toggle('open', isOpen);
+                hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+            // Close mobile menu on link click
+            navLinks.querySelectorAll('a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('mobile-open');
+                    hamburger.classList.remove('open');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // ─────────────────────────────────────
+            // 8. Nav CTA button
+            // ─────────────────────────────────────
+            document.getElementById('navCtaBtn').addEventListener('click', function() {
+                const contactSection = document.getElementById('contact');
+                if (contactSection) {
+                    contactSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+
+            // ─────────────────────────────────────
+            // 9. Reveal Animations (Intersection Observer)
+            // ─────────────────────────────────────
+            const revealObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('.reveal').forEach(function(el) {
+                revealObserver.observe(el);
+            });
+
+            // ─────────────────────────────────────
+            // 10. Stats Counter Animation
+            // ─────────────────────────────────────
+            const statsObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const statNums = entry.target.querySelectorAll('.stat-num[data-count]');
+                        statNums.forEach(function(numEl) {
+                            const target = parseInt(numEl.getAttribute('data-count'));
+                            const suffix = numEl.getAttribute('data-suffix') || '';
+                            const duration = 2000;
+                            const startTime = performance.now();
+
+                            function animate(now) {
+                                const elapsed = now - startTime;
+                                const progress = Math.min(elapsed / duration, 1);
+                                const eased = 1 - Math.pow(1 - progress, 3);
+                                const current = Math.round(target * eased);
+                                numEl.textContent = current + suffix;
+                                if (progress < 1) {
+                                    requestAnimationFrame(animate);
+                                }
+                            }
+                            requestAnimationFrame(animate);
+                        });
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.4 });
+
+            const statsBar = document.querySelector('.stats-bar');
+            if (statsBar) {
+                statsObserver.observe(statsBar);
+            }
+
+            // ─────────────────────────────────────
+            // 11. Ambient Glow Mouse Follow
+            // ─────────────────────────────────────
+            const ambientGlow = document.getElementById('ambientGlow');
+            let glowTimeout;
+            document.addEventListener('mousemove', function(e) {
+                if (!ambientGlow) return;
+                const x = e.clientX;
+                const y = e.clientY;
+                ambientGlow.style.transform = 'translate(' + (x - 500) + 'px, ' + (y - 300) + 'px)';
+                ambientGlow.style.opacity = '0.7';
+                clearTimeout(glowTimeout);
+                glowTimeout = setTimeout(function() {
+                    ambientGlow.style.opacity = '0.4';
+                    ambientGlow.style.transform = 'translateX(-50%)';
+                }, 2000);
+            }, { passive: true });
+
+            // ─────────────────────────────────────
+            // 12. Initialization
+            // ─────────────────────────────────────
+            function init() {
+                renderCarouselTabs();
+                renderCarouselCards();
+                renderProjectsGrid();
+            }
+
+            init();
+
+            console.log('%c LXDS %c Build the Future %c 🚀',
+                'background:#C9773F;color:#070707;padding:6px 10px;border-radius:6px 0 0 6px;font-weight:800;',
+                'background:#101010;color:#F5F2EE;padding:6px 10px;border-radius:0 6px 6px 0;',
+                'font-size:16px;');
+            console.log('%cMade in Iraq — crafted with Rust & copper.',
+                'color:#A8A39B;font-style:italic;');
+        })();
+    </script>
+</body>
+</html>
